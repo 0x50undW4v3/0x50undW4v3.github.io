@@ -1,0 +1,6 @@
+{
+  "name": "oauth-bridge",
+  "private": true,
+  "type": "module",
+  "description": "Tiny Vercel project: GitHub OAuth endpoints for Decap CMS (api/auth.js, api/callback.js). Nothing else from the main repo is deployed here."
+}

@@ -1,0 +1,28 @@
+# Decap CMS. Replace the value marked CHANGE before use (see CMS-SETUP.md).
+backend:
+  name: github
+  repo: Youssef-mohamed-sayed/Youssef-mohamed-sayed.github.io
+  branch: main
+  base_url: https://CHANGE-YOUR-VERCEL-APP.vercel.app   # CHANGE: the tiny Vercel OAuth bridge (oauth-bridge/ folder), hosts /api/auth and /api/callback
+  auth_endpoint: api/auth
+
+media_folder: "public/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "posts"
+    label: "Write-ups"
+    folder: "src/content/posts"
+    create: true
+    extension: "md"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Published", name: "published", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Category", name: "category", widget: "string", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Cover image", name: "image", widget: "image", required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Comments", name: "comment", widget: "hidden", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
