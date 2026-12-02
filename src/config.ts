@@ -263,6 +263,7 @@ export const navBarConfig: NavBarConfig = {
 			{ name: "LinkedIn", icon: "fa7-brands:linkedin", external: true, url: "https://www.linkedin.com/in/0x50undw4v3" },
 			{ name: "GitHub", icon: "fa7-brands:github", external: true, url: "https://github.com/Youssef-mohamed-sayed" },
 			{ name: "Hack The Box", icon: "simple-icons:hackthebox", external: true, url: "https://app.hackthebox.com/users/3413865" },
+			{ name: "CTFtime", icon: "fa7-solid:flag", external: true, url: "https://ctftime.org/user/240327" },
 			{ name: "Email", icon: "fa7-solid:envelope", external: true, url: "mailto:yousetrix@gmail.com" },
 	],
 		},
@@ -294,6 +295,7 @@ export const profileConfig: ProfileConfig = {
 		{ name: "LinkedIn", icon: "fa7-brands:linkedin", url: "https://www.linkedin.com/in/0x50undw4v3" },
 		{ name: "GitHub", icon: "fa7-brands:github", url: "https://github.com/Youssef-mohamed-sayed" },
 		{ name: "Hack The Box", icon: "simple-icons:hackthebox", url: "https://app.hackthebox.com/users/3413865" },
+		{ name: "CTFtime", icon: "fa7-solid:flag", url: "https://ctftime.org/user/240327" },
 		{ name: "Email", icon: "fa7-solid:envelope", url: "mailto:yousetrix@gmail.com" },
 	],
 };

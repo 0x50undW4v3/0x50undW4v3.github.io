@@ -17,7 +17,7 @@ The site is static and hosted on **GitHub Pages**. The Decap login needs two sma
    - Homepage URL: your Vercel bridge URL
    - Authorization callback URL: your Vercel bridge URL + `/api/callback`
    Create it, then generate a client secret.
-6. In Vercel: Project > Settings > Environment Variables, add `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `SITE_ORIGIN` (your Vercel bridge URL, no trailing slash). Enter the secret only there, never in chat or in the repo. Redeploy.
+6. In Vercel: Project > Settings > Environment Variables, add `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `SITE_ORIGIN` = `https://youssef-mohamed-sayed.github.io` (the CMS page origin, no trailing slash - the bridge postMessages the login token to this origin, so it must be the github.io site, NOT the Vercel URL). Enter the secret only there, never in chat or in the repo. Redeploy.
 
 ## C. Wire the CMS to the bridge
 
