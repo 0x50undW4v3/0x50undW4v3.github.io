@@ -127,8 +127,15 @@
 	else if (btn) btn.textContent = btn.dataset.on;
 
 	function vw() { return Math.max(320, window.innerWidth); }
+	function sc() { return vw() < 640 ? 0.5 : 0.8; }
 	function zone() {
-		var w = vw(), s = 0.8, sw = SW * s;
+		var w = vw(), s = sc(), sw = SW * s;
+		if (w < 640) {
+			// small screens: a short walk along the footer strip, clear of the toggle
+			if (team === 'red') return [w * 0.5, w - sw - 96];
+			if (team === 'blue') return [18, 70];
+			return [w * 0.3, w * 0.55];
+		}
 		if (team === 'red') return [w - sw - 330, w - sw - 150];
 		if (team === 'blue') return [40, 190];
 		return [w * 0.54, Math.max(w * 0.54 + 40, w * 0.78 - sw)];
@@ -139,7 +146,7 @@
 		imgHead.src = '/mascot/' + team + (blink ? '-blink' : '-head') + '.png';
 	}
 	function setBody() { imgBody.src = '/mascot/' + team + '-body' + frame + '.png'; }
-	function place() { mc.style.transform = 'translateX(' + Math.round(x) + 'px)' + ' scale(.8)'; }
+	function place() { mc.style.transform = 'translateX(' + Math.round(x) + 'px) scale(' + sc() + ')'; }
 	var prev = null;
 	try { prev = JSON.parse(sget('mc') || 'null'); } catch (e) {}
 	var z0 = zone();
@@ -170,6 +177,14 @@
 			else if (performance.now() > wanderT) { target = pick(); speed = 55 + Math.random() * 30; }
 		}
 	}
+	// the mascot steps aside while the page is being scrolled, so it never blocks reading
+	var hideT = null;
+	mc.style.transition = 'opacity .25s ease';
+	window.addEventListener('scroll', function () {
+		mc.style.opacity = '0';
+		clearTimeout(hideT);
+		hideT = setTimeout(function () { mc.style.opacity = '1'; }, 650);
+	}, { passive: true });
 	if (!reduce) {
 		requestAnimationFrame(loop);
 		(function blink() {
@@ -191,5 +206,5 @@
 		mc.addEventListener('click', function () { mc.classList.add('hop'); setTimeout(function () { mc.classList.remove('hop'); }, 520); });
 		window.addEventListener('beforeunload', function () { sset('mc', JSON.stringify({ x: x, team: team })); });
 	}
-	window.addEventListener('resize', function () { var z = zone(); x = Math.min(Math.max(x, z[0]), z[1]); target = x; place(); });
+	window.addEventListener('resize', function () { var z = zone(); x = Math.min(Math.max(x, z[0]), z[1]); target = x; mc.style.opacity = ''; place(); });
 })();
