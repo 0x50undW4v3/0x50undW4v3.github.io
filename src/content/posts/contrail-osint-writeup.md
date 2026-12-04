@@ -8,7 +8,6 @@ category: "CTF Write-ups"
 draft: false
 lang: "en"
 comment: false
-sourceLink: "https://medium.com/@yousseefmohamed18/contrail-osint-a5b898ba9d02"
 ---
 ### Challenge Description
 

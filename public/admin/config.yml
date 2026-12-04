@@ -25,4 +25,4 @@ collections:
       - { label: "Cover image", name: "image", widget: "image", required: false }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Comments", name: "comment", widget: "hidden", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Body (write the full write-up here, no external links)", name: "body", widget: "markdown" }

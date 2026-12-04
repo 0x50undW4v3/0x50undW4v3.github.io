@@ -8,7 +8,6 @@ category: "CTF Write-ups"
 draft: false
 lang: "en"
 comment: false
-sourceLink: "https://medium.com/@yousseefmohamed18/quick-brain-warm-up-unintended-solution-d145f3a42d84"
 ---
 ### Challenge Overview
 

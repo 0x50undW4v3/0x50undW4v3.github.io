@@ -8,7 +8,6 @@ category: "CTF Write-ups"
 draft: false
 lang: "en"
 comment: false
-sourceLink: "https://medium.com/@yousseefmohamed18/quick-brain-warm-up-reverse-engineering-writeup-f9ab630bb721"
 ---
 ![](/assets/images/posts/67-iq-reverse-engineering-writeup/img1.jpeg)
 
