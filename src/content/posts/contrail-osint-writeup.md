@@ -8,6 +8,9 @@ category: "CTF Write-ups"
 draft: false
 lang: "en"
 comment: false
+team: "red"
+kind: "OSINT"
+level: "Easy"
 ---
 ### Challenge Description
 

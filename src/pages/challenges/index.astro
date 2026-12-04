@@ -1,0 +1,30 @@
+---
+import TermLayout from "../../layouts/TermLayout.astro";
+import ch from "../../data/challenges.json";
+import { getCases } from "../../utils/cases";
+const cases = await getCases();
+const n = (t: string) => cases.filter((c) => c.team === t).length;
+const plural = (k: number) => `${k} case${k === 1 ? "" : "s"}`;
+---
+<TermLayout title={ch.title} active="challenges" path="~/challenges" cmd={ch.cmd}>
+	<h1>{ch.title}</h1>
+	<div style="color:#bbb;margin:0 0 16px">{ch.intro}</div>
+	<div class="grid2">
+		<a class="panel t-red reveal" style="--i:0" href="/challenges/red-team/" data-team="red">
+			<div class="lab">{ch.red.label}</div>
+			<div class="pt">{ch.red.title}</div>
+			<div class="pd">{ch.red.description}</div>
+			<pre>{ch.red.ascii}</pre>
+			<div class="tg">{ch.red.tags}</div>
+			<div class="go"><span class="tab">{ch.enterRed}</span><span class="n">{plural(n("red"))}</span></div>
+		</a>
+		<a class="panel t-blue reveal" style="--i:1" href="/challenges/blue-team/" data-team="blue">
+			<div class="lab">{ch.blue.label}</div>
+			<div class="pt">{ch.blue.title}</div>
+			<div class="pd">{ch.blue.description}</div>
+			<pre>{ch.blue.ascii}</pre>
+			<div class="tg">{ch.blue.tags}</div>
+			<div class="go"><span class="tab">{ch.enterBlue}</span><span class="n">{plural(n("blue"))}</span></div>
+		</a>
+	</div>
+</TermLayout>

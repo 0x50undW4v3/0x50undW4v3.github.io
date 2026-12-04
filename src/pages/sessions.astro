@@ -1,0 +1,28 @@
+---
+import TermLayout from "../layouts/TermLayout.astro";
+import s from "../data/sessions.json";
+---
+<TermLayout title={s.title} active="sessions" path="~/sessions" cmd={s.cmd}>
+	<h1>{s.title}</h1>
+	<div class="grid4" style="margin:10px 0 20px">
+		{s.reports.map((r, i) => (
+			<div class="card reveal" style={`--i:${i};min-height:150px`}>
+				<div class="k">{s.reportLabel} #{i + 1}</div>
+				<div class="rank">{r.rank}</div>
+				<div style="font-weight:700;font-size:14px">{r.title}</div>
+				<div class="m">{r.note}</div>
+			</div>
+		))}
+	</div>
+	<div class="pr" style="margin-bottom:10px"><b>50undW4v3@portfolio</b><span class="g">:~/sessions</span>$ {s.talksCmd}</div>
+	{s.talks.map((t, i) => (
+		<div class="talkrow reveal" style={`--i:${i + 4}`}>
+			<div class="box">
+				<span class="tab">{t.label}</span>
+				<div class="tt">{t.title}</div>
+				<div class="g" style="font-size:12px;white-space:pre-line">{t.meta}</div>
+			</div>
+			<img src={t.photo} alt={t.title} loading="lazy" />
+		</div>
+	))}
+</TermLayout>

@@ -1,0 +1,74 @@
+---
+import "../styles/term.css";
+import site from "../data/site.json";
+import { getCollection } from "astro:content";
+
+interface Props {
+	title?: string;
+	team?: "purple" | "red" | "blue";
+	active?: "home" | "writeups" | "challenges" | "sessions" | "about" | "";
+	path?: string; // shown in the title bar and prompt, e.g. "~/cases"
+	cmd?: string; // command shown after the prompt
+	description?: string;
+	noPrompt?: boolean;
+	mascot?: boolean; // walking Soundwave; off on long-form reading pages
+}
+const { title, team = "purple", active = "", path = "~", cmd = "", description, noPrompt = false, mascot = true } = Astro.props;
+const pageTitle = title ? `${title} | ${site.siteTitle}` : site.siteTitle;
+const count = (await getCollection("posts", (p) => !p.data.draft)).length;
+const footer = site.footer.text.replace("{count}", String(count));
+const nav = [
+	["home", site.nav.home, "/"],
+	["writeups", site.nav.writeups, "/archive/"],
+	["challenges", site.nav.challenges, "/challenges/"],
+	["sessions", site.nav.sessions, "/sessions/"],
+	["about", site.nav.about, "/about/"],
+] as const;
+---
+<!doctype html>
+<html lang="en" data-team={team}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={description || site.description} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description || site.description} />
+		<link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png" />
+		<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+		<link rel="preload" href="/fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/mono-400.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/dela-400.woff2" as="font" type="font/woff2" crossorigin />
+		<meta name="theme-color" content="#221a4a" />
+	</head>
+	<body data-team={team} data-tx-red={site.transition.redCommand} data-tx-blue={site.transition.blueCommand} data-tx-home={site.transition.homeCommand} data-tx-stamp={site.transition.stamp} data-tx-red-lines={site.transition.redLines} data-tx-blue-lines={site.transition.blueLines}>
+		<div class="bg"></div>
+		<div class="scan"></div>
+		<header class="tb">
+			<span>● ● ● &nbsp; 50undW4v3@portfolio: {path}</span>
+			<nav>
+				{nav.map(([k, label, href]) => <a href={href} class={active === k ? "on" : ""} data-team="purple">{label}</a>)}
+			</nav>
+		</header>
+		<main class="main">
+			{!noPrompt && (
+				<div class="pr"><b>50undW4v3@portfolio</b><span class="g">:{path}</span>$ {cmd}<span class="caret"></span></div>
+			)}
+			<slot />
+		</main>
+		<div class="foot">
+			<pre>{footer}</pre>
+			{mascot && <button type="button" id="mc-toggle" data-on={site.footer.mascotOn} data-off={site.footer.mascotOff}>{site.footer.mascotOn}</button>}
+		</div>
+		{mascot && <div id="mc" aria-hidden="true">
+			<div class="in">
+				<span class="shadow"></span>
+				<img class="body" src={`/mascot/${team}-body0.png`} alt="" />
+				<img class="head" src={`/mascot/${team}-head.png`} alt="" />
+			</div>
+		</div>}
+		<div id="tx" aria-hidden="true"></div>
+		<script is:inline src="/js/term.js"></script>
+	</body>
+</html>

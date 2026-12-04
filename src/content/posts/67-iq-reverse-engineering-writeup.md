@@ -8,6 +8,10 @@ category: "CTF Write-ups"
 draft: false
 lang: "en"
 comment: false
+team: "red"
+kind: "REV"
+level: "Easy"
+tools: ["IDA Pro", "Python"]
 ---
 ![](/assets/images/posts/67-iq-reverse-engineering-writeup/img1.jpeg)
 

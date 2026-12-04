@@ -1,0 +1,13 @@
+---
+import type { Case } from "../utils/cases";
+import site from "../data/site.json";
+interface Props { c: Case; i?: number }
+const { c, i = 0 } = Astro.props;
+const solved = (c.entry.data as Record<string, unknown>).solved !== false;
+---
+<a class={`card reveal t-${c.team}`} style={`--i:${i}`} href={c.url} data-team={c.team}>
+	<div class="k">{site.post.caseLabel} #{c.no} <span>[{c.kind}]</span></div>
+	<div class="t">{c.entry.data.title}</div>
+	<div class="m">{c.level && <>level: {c.level}<br /></>}filed: {c.date}</div>
+	{solved && <div class="st">{site.post.stamp}</div>}
+</a>

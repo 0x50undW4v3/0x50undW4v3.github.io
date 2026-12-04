@@ -1,0 +1,20 @@
+{
+  "cmd": "cat sessions.log",
+  "title": "Field Reports",
+  "reportLabel": "REPORT",
+  "reports": [
+    { "rank": "1ST", "title": "NahamCon CTF 2025", "note": "Held Jan 2026, with 0xL4ugh" },
+    { "rank": "3RD", "title": "CyberTalents Arab & Africa CTF", "note": "Feb 2026" },
+    { "rank": "3RD", "title": "IEEE Victories CTF", "note": "Aug 2025" },
+    { "rank": "FINALIST", "title": "ECPC 2025", "note": "Egyptian Collegiate Programming Contest" }
+  ],
+  "talksCmd": "ls talks/",
+  "talks": [
+    {
+      "label": "TALK",
+      "title": "sudo reboot",
+      "meta": "Cybersecurity Day, Aswan / GDG On Campus AASTMT-Aswan + Yaoguai\nDec 4 2026 / Red Team part",
+      "photo": "/assets/img/talk.jpg"
+    }
+  ]
+}

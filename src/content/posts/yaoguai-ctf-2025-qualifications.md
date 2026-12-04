@@ -8,6 +8,9 @@ category: "CTF Write-ups"
 draft: false
 lang: "en"
 comment: false
+team: "red"
+kind: "CTF"
+level: "Medium"
 ---
 ![](/assets/images/posts/yaoguai-ctf-2025-qualifications/img1.jpg)
 

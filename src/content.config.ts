@@ -22,6 +22,14 @@ const postsCollection = defineCollection({
 		licenseName: z.string().optional().default(""),
 		licenseUrl: z.string().optional().default(""),
 
+		/* Case file fields (terminal theme) */
+		team: z.enum(["red", "blue", "none"]).optional().default("none"),
+		kind: z.string().optional().default(""),
+		level: z.string().optional().default(""),
+		tools: z.array(z.string()).optional().default([]),
+		caseNo: z.string().optional().default(""),
+		solved: z.boolean().optional().default(true),
+
 		/* Page encryption fields */
 		encrypted: z.boolean().optional().default(false),
 		password: z.string().optional().default(""),

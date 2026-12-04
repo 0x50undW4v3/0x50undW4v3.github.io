@@ -9,9 +9,10 @@ backend:
 media_folder: "public/assets/uploads"
 public_folder: "/assets/uploads"
 
+# The terminal prompt "50undW4v3@portfolio" is fixed in code and is not editable here on purpose.
 collections:
   - name: "posts"
-    label: "Write-ups"
+    label: "Write-ups (case files)"
     folder: "src/content/posts"
     create: true
     extension: "md"
@@ -19,10 +20,183 @@ collections:
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Published", name: "published", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Team (decides the page color)", name: "team", widget: "select", options: [{ label: "Red team (red/black)", value: "red" }, { label: "Blue team (blue)", value: "blue" }, { label: "Neutral (purple)", value: "none" }], default: "red" }
+      - { label: "Kind tag (CTF, REV, OSINT, MALWARE, SHERLOCK...)", name: "kind", widget: "string", required: false }
+      - { label: "Level (Easy, Medium, Hard...)", name: "level", widget: "string", required: false }
+      - { label: "Tools", name: "tools", widget: "list", required: false }
+      - { label: "Case number override (optional)", name: "caseNo", widget: "string", required: false }
+      - { label: "Solved stamp", name: "solved", widget: "boolean", default: true }
       - { label: "Description", name: "description", widget: "text" }
       - { label: "Category", name: "category", widget: "string", required: false }
       - { label: "Tags", name: "tags", widget: "list", required: false }
-      - { label: "Cover image", name: "image", widget: "image", required: false }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Comments", name: "comment", widget: "hidden", default: false }
       - { label: "Body (write the full write-up here, no external links)", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "Site text (all pages)"
+    files:
+      - name: "site"
+        label: "Global, home, write-ups list, post labels, footer, 404, transition"
+        file: "src/data/site.json"
+        format: "json"
+        fields:
+          - { label: "Site title", name: "siteTitle", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - label: "Navigation labels"
+            name: "nav"
+            widget: "object"
+            fields:
+              - { label: "Home", name: "home", widget: "string" }
+              - { label: "Write-ups", name: "writeups", widget: "string" }
+              - { label: "Challenges", name: "challenges", widget: "string" }
+              - { label: "Sessions", name: "sessions", widget: "string" }
+              - { label: "About", name: "about", widget: "string" }
+          - label: "Home"
+            name: "home"
+            widget: "object"
+            fields:
+              - { label: "Command after the prompt (top)", name: "cmdWhoami", widget: "string" }
+              - { label: "First name", name: "firstName", widget: "string" }
+              - { label: "Last name", name: "lastName", widget: "string" }
+              - { label: "Tagline", name: "tagline", widget: "string" }
+              - { label: "Command above the cards", name: "cmdRecent", widget: "string" }
+              - { label: "Button text", name: "openAll", widget: "string" }
+              - { label: "Text next to the button", name: "openAllNote", widget: "string" }
+              - { label: "Photo", name: "talkPhoto", widget: "image" }
+              - { label: "Photo alt text", name: "talkAlt", widget: "string" }
+              - { label: "Photo stamp", name: "talkStamp", widget: "string" }
+              - { label: "ASCII art", name: "ascii", widget: "text" }
+          - label: "Write-ups list"
+            name: "archive"
+            widget: "object"
+            fields:
+              - { label: "Command", name: "cmd", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Empty slot text", name: "emptySlot", widget: "string" }
+              - { label: "Empty slot command", name: "emptyCmd", widget: "string" }
+              - { label: "Empty slot ASCII", name: "emptyAscii", widget: "text" }
+          - label: "Post page labels"
+            name: "post"
+            widget: "object"
+            fields:
+              - { label: "Solved stamp text", name: "stamp", widget: "string" }
+              - { label: "Case label", name: "caseLabel", widget: "string" }
+              - { label: "Back link", name: "back", widget: "string" }
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Footer text ({count} = number of cases)", name: "text", widget: "string" }
+              - { label: "Robot toggle (on)", name: "mascotOn", widget: "string" }
+              - { label: "Robot toggle (off)", name: "mascotOff", widget: "string" }
+          - label: "404 page"
+            name: "notFound"
+            widget: "object"
+            fields:
+              - { label: "Command", name: "cmd", widget: "string" }
+              - { label: "ASCII art", name: "ascii", widget: "text" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Message", name: "message", widget: "string" }
+              - { label: "Button", name: "button", widget: "string" }
+              - { label: "Hint", name: "hint", widget: "string" }
+          - label: "Color-change animation text"
+            name: "transition"
+            widget: "object"
+            fields:
+              - { label: "Red command", name: "redCommand", widget: "string" }
+              - { label: "Blue command", name: "blueCommand", widget: "string" }
+              - { label: "Return-home command", name: "homeCommand", widget: "string" }
+              - { label: "Red lines (one per line)", name: "redLines", widget: "text" }
+              - { label: "Blue lines (one per line)", name: "blueLines", widget: "text" }
+              - { label: "Stamp", name: "stamp", widget: "string" }
+      - name: "challenges"
+        label: "Challenges (hub + red/blue pages)"
+        file: "src/data/challenges.json"
+        format: "json"
+        fields:
+          - { label: "Command", name: "cmd", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "string" }
+          - { label: "Red button", name: "enterRed", widget: "string" }
+          - { label: "Blue button", name: "enterBlue", widget: "string" }
+          - label: "Red team"
+            name: "red"
+            widget: "object"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Tags line", name: "tags", widget: "string" }
+              - { label: "ASCII art", name: "ascii", widget: "text" }
+              - { label: "Page command", name: "pageCmd", widget: "string" }
+              - { label: "Page intro", name: "pageIntro", widget: "string" }
+          - label: "Blue team"
+            name: "blue"
+            widget: "object"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Tags line", name: "tags", widget: "string" }
+              - { label: "ASCII art", name: "ascii", widget: "text" }
+              - { label: "Page command", name: "pageCmd", widget: "string" }
+              - { label: "Page intro", name: "pageIntro", widget: "string" }
+      - name: "sessions"
+        label: "Sessions (reports and talks)"
+        file: "src/data/sessions.json"
+        format: "json"
+        fields:
+          - { label: "Command", name: "cmd", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Report label", name: "reportLabel", widget: "string" }
+          - label: "Reports"
+            name: "reports"
+            widget: "list"
+            fields:
+              - { label: "Rank", name: "rank", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Note", name: "note", widget: "string" }
+          - { label: "Talks command", name: "talksCmd", widget: "string" }
+          - label: "Talks"
+            name: "talks"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Details (one per line)", name: "meta", widget: "text" }
+              - { label: "Photo", name: "photo", widget: "image" }
+      - name: "about"
+        label: "About"
+        file: "src/data/about.json"
+        format: "json"
+        fields:
+          - { label: "Command", name: "cmd", widget: "string" }
+          - { label: "First name", name: "firstName", widget: "string" }
+          - { label: "Last name", name: "lastName", widget: "string" }
+          - { label: "Photo", name: "photo", widget: "image" }
+          - { label: "Photo caption", name: "photoCaption", widget: "string" }
+          - { label: "Tab label", name: "tab", widget: "string" }
+          - { label: "Bio", name: "bio", widget: "text" }
+          - label: "Skill rows"
+            name: "rows"
+            widget: "list"
+            fields:
+              - { label: "Key", name: "key", widget: "string" }
+              - { label: "Team color", name: "team", widget: "select", options: ["red", "blue"] }
+              - { label: "Value", name: "value", widget: "string" }
+          - { label: "Practice label", name: "practiceLabel", widget: "string" }
+          - { label: "Practice text", name: "practiceText", widget: "string" }
+          - { label: "Practice link", name: "practiceUrl", widget: "string" }
+          - { label: "Practice note", name: "practiceNote", widget: "string" }
+          - { label: "Stamp", name: "stamp", widget: "string" }
+          - { label: "Highlights title", name: "highlightsTitle", widget: "string" }
+          - { label: "Highlights", name: "highlights", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+          - label: "Links"
+            name: "links"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+          - { label: "Clearance ASCII", name: "clearance", widget: "text" }
+          - { label: "Barcode ASCII", name: "barcode", widget: "text" }

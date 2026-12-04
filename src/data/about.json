@@ -1,0 +1,36 @@
+{
+  "cmd": "cat personnel.txt",
+  "firstName": "Youssef",
+  "lastName": "Mohamed",
+  "photo": "/assets/img/avatar.jpg",
+  "photoCaption": "SUBJECT: Y. MOHAMED",
+  "tab": "PERSONNEL FILE",
+  "bio": "CS student at Luxor University and Technical Head of Yaoguai. Offensive security (web, API, network) plus malware analysis and reverse engineering. I call it purple team. CTF player & author @0xL4ugh.",
+  "rows": [
+    { "key": "pentest", "team": "red", "value": "web / api / network" },
+    { "key": "blue", "team": "blue", "value": "malware, SOC basics" }
+  ],
+  "practiceLabel": "practice",
+  "practiceText": "machines, challenges, sherlocks",
+  "practiceUrl": "https://app.hackthebox.com/users/3413865",
+  "practiceNote": "(HTB)",
+  "stamp": "ACTIVE",
+  "highlightsTitle": "highlights",
+  "highlights": [
+    "ECPC 2025 Finalist",
+    "eWPTxv3 certified (INE Security, Dec 2025)",
+    "1st place NahamCon CTF 2025 (held Jan 2026), with 0xL4ugh",
+    "3rd place CyberTalents Arab & Africa CTF (Feb 2026)",
+    "3rd place IEEE Victories CTF (Aug 2025)"
+  ],
+  "links": [
+    { "label": "HTB", "url": "https://app.hackthebox.com/users/3413865" },
+    { "label": "CTFTIME", "url": "https://ctftime.org/user/240327" },
+    { "label": "LINKEDIN", "url": "https://www.linkedin.com/in/0x50undw4v3" },
+    { "label": "GITHUB", "url": "https://github.com/Youssef-mohamed-sayed" },
+    { "label": "MEDIUM", "url": "https://medium.com/@yousseefmohamed18" },
+    { "label": "CV (PDF)", "url": "/Youssef_Mohamed_CV.pdf" }
+  ],
+  "clearance": "+----------------------------------+\n| CLEARANCE: LEVEL 3  STATUS: OK |\n+----------------------------------+",
+  "barcode": "||| || ||| | || |||| | ||| || | |||| || ||| | || ||||\nID 50UNDW4V3 // TECHNICAL HEAD // YAOGUAI"
+}

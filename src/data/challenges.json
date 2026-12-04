@@ -1,0 +1,25 @@
+{
+  "cmd": "ls categories/",
+  "title": "Challenges",
+  "intro": "Pick a side. The whole site changes color to match.",
+  "enterRed": "ENTER RED >",
+  "enterBlue": "ENTER BLUE >",
+  "red": {
+    "label": "CATEGORY 01",
+    "title": "RED TEAM",
+    "description": "Offensive: CTF, web, reversing, OSINT",
+    "tags": "CTF / REV / OSINT / WEB",
+    "ascii": "   ___________\n  /  RED TEAM \\\n /   offense   \\\n \\  >_  exploit /\n  \\___________/",
+    "pageCmd": "ls cases/",
+    "pageIntro": "offensive cases: CTF, reversing, OSINT"
+  },
+  "blue": {
+    "label": "CATEGORY 02",
+    "title": "BLUE TEAM",
+    "description": "Defensive: malware analysis, detection, SOC",
+    "tags": "MALWARE / DFIR / SOC",
+    "ascii": "   ___________\n  / BLUE TEAM \\\n /   defense   \\\n \\  [#] detect /\n  \\___________/",
+    "pageCmd": "ls cases/",
+    "pageIntro": "defensive cases: malware analysis, Sherlocks, detection"
+  }
+}

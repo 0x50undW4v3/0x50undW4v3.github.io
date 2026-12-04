@@ -1,37 +1,29 @@
 ---
-import { PageHeader } from "@components/features/page-header";
-import Markdown from "@components/misc/Markdown.astro";
-import { getEntry, render } from "astro:content";
-
-import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
-import MainGridLayout from "../layouts/MainGridLayout.astro";
-
-const aboutPost = await getEntry("spec", "about");
-
-if (!aboutPost) {
-	throw new Error("About page content not found");
-}
-
-const { Content } = await render(aboutPost);
-const title = i18n(I18nKey.about);
+import TermLayout from "../layouts/TermLayout.astro";
+import a from "../data/about.json";
+const teamColor: Record<string, string> = { red: "#d10028", blue: "#5b8fd9" };
 ---
-
-<MainGridLayout title={title}>
-	<!-- 引入右侧边栏布局管理器 -->
-	<script>
-		import("../scripts/right-sidebar-layout.js");
-	</script>
-	<div
-		class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32"
-	>
-		<div class="card-base z-10 px-9 py-6 relative w-full">
-			<PageHeader title={title} />
-
-			<!-- 从MD文件读取的内容 -->
-			<Markdown class="mt-2">
-				<Content />
-			</Markdown>
+<TermLayout title="About" active="about" path="~/about" cmd={a.cmd}>
+	<div class="about">
+		<div class="polaroid reveal"><img src={a.photo} alt="Youssef Mohamed" width="270" height="310" /><div>{a.photoCaption}</div></div>
+		<div style="flex:1;min-width:0">
+			<h1>{a.firstName} <span style="color:var(--acc)">{a.lastName}</span></h1>
+			<div class="file reveal" style="--i:1">
+				<span class="tab">{a.tab}</span>
+				<p>{a.bio}</p>
+				<div class="rows">
+					{a.rows.map((r) => <div><span style={`color:${teamColor[r.team] || "var(--acc)"}`}>{r.key}</span> &nbsp; {r.value}</div>)}
+					<div>{a.practiceLabel} <a href={a.practiceUrl} target="_blank" rel="noopener" style="color:var(--acc);text-decoration:underline">{a.practiceText}</a> <span class="g">{a.practiceNote}</span></div>
+				</div>
+				<div class="mono" style="margin-top:14px;font-size:13px;color:var(--grey)">{a.highlightsTitle}</div>
+				<ul>{a.highlights.map((h) => <li>{h}</li>)}</ul>
+				<div class="st" style="right:20px;bottom:16px;font-size:13px">{a.stamp}</div>
+			</div>
+			<div class="chips">
+				{a.links.map((l, i) => <a class={i ? "tab o" : "tab"} href={l.url} target={l.url.startsWith("http") ? "_blank" : undefined} rel="noopener">{l.label}</a>)}
+			</div>
+			<pre class="ascii" style="margin-top:22px;font-size:13px">{a.clearance}</pre>
+			<pre class="barcode">{a.barcode}</pre>
 		</div>
 	</div>
-</MainGridLayout>
+</TermLayout>

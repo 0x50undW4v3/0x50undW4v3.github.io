@@ -1,0 +1,57 @@
+{
+  "siteTitle": "Youssef Mohamed | 0x50undW4v3",
+  "description": "Youssef Mohamed (0x50undW4v3): CTF player & author @0xL4ugh, pentest, malware analysis and reverse engineering.",
+  "nav": {
+    "home": "home",
+    "writeups": "write-ups",
+    "challenges": "challenges",
+    "sessions": "sessions",
+    "about": "about"
+  },
+  "home": {
+    "cmdWhoami": "whoami",
+    "firstName": "Youssef",
+    "lastName": "Mohamed",
+    "tagline": "CTF player & author @0xL4ugh // pentest, malware, reverse engineering",
+    "cmdRecent": "ls cases/ --recent",
+    "openAll": "OPEN ALL CASES",
+    "openAllNote": "technical head @ yaoguai",
+    "talkPhoto": "/assets/img/talk.jpg",
+    "talkAlt": "Youssef speaking at the Yaoguai AI & jobs talk",
+    "talkStamp": "EXHIBIT: TALK",
+    "ascii": "    __________                  ___       ____ __      _____\n   / ____/ __ \\__  ______  ____/ / |     / / // /_   _|__  /\n  /___ \\/ / / / / / / __ \\/ __  /| | /| / / // /| | / //_ <\n ____/ / /_/ / /_/ / / / / /_/ / | |/ |/ /__  __/ |/ /__/ /\n/_____/\\____/\\__,_/_/ /_/\\__,_/  |__/|__/  /_/  |___/____/"
+  },
+  "archive": {
+    "cmd": "ls -l",
+    "title": "Case Files",
+    "emptySlot": "next write-up goes here",
+    "emptyCmd": "$ new-case --from-cms",
+    "emptyAscii": "  ________\n /       /|\n/_______/ |\n|       | /\n|_______|/"
+  },
+  "post": {
+    "stamp": "SOLVED",
+    "caseLabel": "CASE",
+    "back": "< back to case files"
+  },
+  "footer": {
+    "text": "[################] {count} cases loaded   |   (c) 2026 50undW4v3   |   technical head @ yaoguai   |   EOF",
+    "mascotOn": "robot: on",
+    "mascotOff": "robot: off"
+  },
+  "notFound": {
+    "cmd": "cat case.md",
+    "ascii": " _  _    ___    _  _   \n| || |  / _ \\  | || |  \n| || |_| | | | | || |_ \n|__   _| |_| | |__   _|\n   |_|   \\___/    |_|  ",
+    "title": "CASE NOT FOUND",
+    "message": "cat: case.md: No such file or directory",
+    "button": "BACK TO HOME",
+    "hint": "or ls cases/"
+  },
+  "transition": {
+    "redCommand": "sudo access --team red",
+    "blueCommand": "sudo access --team blue",
+    "homeCommand": "cd ~",
+    "redLines": "[*] probing target ................ ok\n[*] bypassing auth ............... ok\n[*] injecting payload ............. ok",
+    "blueLines": "[*] scanning network ............. ok\n[*] correlating logs .............. ok\n[*] hardening perimeter ........... ok",
+    "stamp": "ACCESS GRANTED"
+  }
+}
