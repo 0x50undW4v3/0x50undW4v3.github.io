@@ -1,0 +1,123 @@
+diff --git a/CMS-SETUP.md b/CMS-SETUP.md
+index 7d682b0..651ea29 100644
+--- a/CMS-SETUP.md
++++ b/CMS-SETUP.md
+@@ -1,14 +1,14 @@
+ # Write-ups CMS setup (Decap CMS + GitHub Pages + tiny Vercel OAuth bridge)
+ 
+-Goal: open `https://youssef-mohamed-sayed.github.io/admin/`, log in with GitHub, add a write-up, publish. Each save is a commit to the repo.
++Goal: open `https://0x50undw4v3.github.io/admin/`, log in with GitHub, add a write-up, publish. Each save is a commit to the repo.
+ 
+ The site is static and hosted on **GitHub Pages**. The Decap login needs two small server endpoints, which live in `oauth-bridge/` and run as their own tiny **Vercel** project (free). Vercel is used for those two functions only, not for the site.
+ 
+ ## A. Publish the site on GitHub Pages
+ 
+-1. Create the GitHub repo named exactly `Youssef-mohamed-sayed.github.io`, and push this folder to branch `main` (the `oauth-bridge` folder goes up too, it is part of the repo).
++1. Create the GitHub repo named exactly `0x50undW4v3.github.io`, and push this folder to branch `main` (the `oauth-bridge` folder goes up too, it is part of the repo).
+ 2. Repo > Settings > Pages > Build and deployment > Source: choose **GitHub Actions**.
+-3. The included workflow `.github/workflows/deploy.yml` builds and deploys on every push to `main`. After the first run finishes (Actions tab), the site is live at `https://youssef-mohamed-sayed.github.io/`.
++3. The included workflow `.github/workflows/deploy.yml` builds and deploys on every push to `main`. After the first run finishes (Actions tab), the site is live at `https://0x50undw4v3.github.io/`.
+ 
+ ## B. Deploy the OAuth bridge on Vercel
+ 
+@@ -17,9 +17,9 @@ The site is static and hosted on **GitHub Pages**. The Decap login needs two sma
+    - Homepage URL: your Vercel bridge URL
+    - Authorization callback URL: your Vercel bridge URL + `/api/callback`
+    Create it, then generate a client secret.
+-6. In Vercel: Project > Settings > Environment Variables, add `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `SITE_ORIGIN` = `https://youssef-mohamed-sayed.github.io` (the CMS page origin, no trailing slash - the bridge postMessages the login token to this origin, so it must be the github.io site, NOT the Vercel URL). Enter the secret only there, never in chat or in the repo. Redeploy.
++6. In Vercel: Project > Settings > Environment Variables, add `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `SITE_ORIGIN` = `https://0x50undw4v3.github.io` (the CMS page origin, no trailing slash - the bridge postMessages the login token to this origin, so it must be the github.io site, NOT the Vercel URL). Enter the secret only there, never in chat or in the repo. Redeploy.
+ 
+ ## C. Wire the CMS to the bridge
+ 
+-7. Edit `public/admin/config.yml`: set `base_url` to your Vercel bridge URL. (`repo` is already `Youssef-mohamed-sayed/Youssef-mohamed-sayed.github.io`.) Commit and push. GitHub Actions redeploys the site automatically.
++7. Edit `public/admin/config.yml`: set `base_url` to your Vercel bridge URL. (`repo` is already `0x50undW4v3/0x50undW4v3.github.io`.) Commit and push. GitHub Actions redeploys the site automatically.
+ 8. Open `/admin/`, "Login with GitHub", authorize. Only accounts with write access to the repo can publish.
+diff --git a/oauth-bridge/README.md b/oauth-bridge/README.md
+index a6a9b19..0fe02f3 100644
+--- a/oauth-bridge/README.md
++++ b/oauth-bridge/README.md
+@@ -14,5 +14,5 @@ Setup (full details in ../CMS-SETUP.md):
+ 2. In Vercel > Project > Settings > Environment Variables, add:
+    - `GITHUB_CLIENT_ID`
+    - `GITHUB_CLIENT_SECRET` (enter it only here, never in chat or the repo)
+-   - `SITE_ORIGIN` = `https://youssef-mohamed-sayed.github.io` (the origin of the /admin page that receives the login token via postMessage - the github.io site, NOT this Vercel URL)
++   - `SITE_ORIGIN` = `https://0x50undw4v3.github.io` (the origin of the /admin page that receives the login token via postMessage - the github.io site, NOT this Vercel URL)
+ 3. Point `public/admin/config.yml` `base_url` at this Vercel project's URL.
+diff --git a/public/admin/config.yml b/public/admin/config.yml
+index 5248add..4a24db4 100644
+--- a/public/admin/config.yml
++++ b/public/admin/config.yml
+@@ -1,7 +1,7 @@
+ # Decap CMS. Replace the value marked CHANGE before use (see CMS-SETUP.md).
+ backend:
+   name: github
+-  repo: Youssef-mohamed-sayed/Youssef-mohamed-sayed.github.io
++  repo: 0x50undW4v3/0x50undW4v3.github.io
+   branch: main
+   base_url: https://youssef-mohamed-sayed-github-io.vercel.app   # CHANGE: the tiny Vercel OAuth bridge (oauth-bridge/ folder), hosts /api/auth and /api/callback
+   auth_endpoint: api/auth
+diff --git a/src/config.ts b/src/config.ts
+index 9e0d11d..05087e6 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -29,7 +29,7 @@ export const siteConfig: SiteConfig = {
+ 	description:
+ 		"Portfolio of Youssef Mohamed: penetration tester, CTF player and security instructor. Write-ups, competitions, experience and projects.",
+ 	keywords: ["Cybersecurity","Penetration Testing","CTF Writeups","Reverse Engineering","Malware Analysis","Youssef Mohamed","0x50undW4v3"],
+-	siteURL: "https://youssef-mohamed-sayed.github.io/", // 请替换为你的站点URL，以斜杠结尾
++	siteURL: "https://0x50undw4v3.github.io/", // 请替换为你的站点URL，以斜杠结尾
+ 	siteStartDate: "2026-12-02", // 站点开始运行日期，用于站点统计组件计算运行天数
+ 
+ 	timeZone: SITE_TIMEZONE,
+@@ -261,7 +261,7 @@ export const navBarConfig: NavBarConfig = {
+ 			children: [
+ 			{ name: "Medium", icon: "fa7-brands:medium", external: true, url: "https://medium.com/@yousseefmohamed18" },
+ 			{ name: "LinkedIn", icon: "fa7-brands:linkedin", external: true, url: "https://www.linkedin.com/in/0x50undw4v3" },
+-			{ name: "GitHub", icon: "fa7-brands:github", external: true, url: "https://github.com/Youssef-mohamed-sayed" },
++			{ name: "GitHub", icon: "fa7-brands:github", external: true, url: "https://github.com/0x50undW4v3" },
+ 			{ name: "Hack The Box", icon: "simple-icons:hackthebox", external: true, url: "https://app.hackthebox.com/users/3413865" },
+ 			{ name: "CTFtime", icon: "fa7-solid:flag", external: true, url: "https://ctftime.org/user/240327" },
+ 			{ name: "Email", icon: "fa7-solid:envelope", external: true, url: "mailto:yousetrix@gmail.com" },
+@@ -293,7 +293,7 @@ export const profileConfig: ProfileConfig = {
+ 	links: [
+ 		{ name: "Medium", icon: "fa7-brands:medium", url: "https://medium.com/@yousseefmohamed18" },
+ 		{ name: "LinkedIn", icon: "fa7-brands:linkedin", url: "https://www.linkedin.com/in/0x50undw4v3" },
+-		{ name: "GitHub", icon: "fa7-brands:github", url: "https://github.com/Youssef-mohamed-sayed" },
++		{ name: "GitHub", icon: "fa7-brands:github", url: "https://github.com/0x50undW4v3" },
+ 		{ name: "Hack The Box", icon: "simple-icons:hackthebox", url: "https://app.hackthebox.com/users/3413865" },
+ 		{ name: "CTFtime", icon: "fa7-solid:flag", url: "https://ctftime.org/user/240327" },
+ 		{ name: "Email", icon: "fa7-solid:envelope", url: "mailto:yousetrix@gmail.com" },
+diff --git a/src/content/spec/about.md b/src/content/spec/about.md
+index 5849f84..93b2702 100644
+--- a/src/content/spec/about.md
++++ b/src/content/spec/about.md
+@@ -1,6 +1,6 @@
+ Computer Science student at Luxor University (09/2023 - present). Penetration tester, CTF competitor and security instructor with a software and IT background. Holds eWPTxv3. Based in Maadi, Cairo; open to Cairo-based and remote roles, internships and full-time.
+ 
+-[Download CV (PDF)](/Youssef_Mohamed_CV.pdf) | [Medium](https://medium.com/@yousseefmohamed18) | [LinkedIn](https://www.linkedin.com/in/0x50undw4v3) | [GitHub](https://github.com/Youssef-mohamed-sayed) | yousetrix@gmail.com
++[Download CV (PDF)](/Youssef_Mohamed_CV.pdf) | [Medium](https://medium.com/@yousseefmohamed18) | [LinkedIn](https://www.linkedin.com/in/0x50undw4v3) | [GitHub](https://github.com/0x50undW4v3) | yousetrix@gmail.com
+ 
+ ![Youssef speaking at the Yaoguai "AI & jobs" talk](/assets/images-talk.webp)
+ 
+@@ -42,7 +42,7 @@ Computer Science student at Luxor University (09/2023 - present). Penetration te
+ 
+ ## Projects
+ 
+-- **Luxor Innovation Hub**: university innovation platform in .NET 10 with two access gates and per-attachment judge access. [Repository](https://github.com/Youssef-mohamed-sayed/Luxor-Innovation-MVP)
++- **Luxor Innovation Hub**: university innovation platform in .NET 10 with two access gates and per-attachment judge access. [Repository](https://github.com/0x50undW4v3/Luxor-Innovation-MVP)
+ - **YaoCorp 'Know Your Handle'** (Flask, Vercel): fictional-company OSINT, social-engineering and lateral-movement training box with a rule-based NPC.
+ - **Secure vs. Vulnerable CRUD Application** (PHP, MySQL, HTML/CSS/JS): one hardened app (prepared statements, CSRF protection, secure sessions) and one deliberately vulnerable (SQLi, CSRF, session flaws).
+ - **Automated Reconnaissance Tool** (Bash, Nmap, Nikto): modular pipeline for subdomain discovery, port scanning and vulnerability enumeration with structured reporting.
+diff --git a/src/data/about.json b/src/data/about.json
+index fb25d47..c1a0320 100644
+--- a/src/data/about.json
++++ b/src/data/about.json
+@@ -27,7 +27,7 @@
+     { "label": "HTB", "url": "https://app.hackthebox.com/users/3413865" },
+     { "label": "CTFTIME", "url": "https://ctftime.org/user/240327" },
+     { "label": "LINKEDIN", "url": "https://www.linkedin.com/in/0x50undw4v3" },
+-    { "label": "GITHUB", "url": "https://github.com/Youssef-mohamed-sayed" },
++    { "label": "GITHUB", "url": "https://github.com/0x50undW4v3" },
+     { "label": "MEDIUM", "url": "https://medium.com/@yousseefmohamed18" },
+     { "label": "CV (PDF)", "url": "/Youssef_Mohamed_CV.pdf" }
+   ],

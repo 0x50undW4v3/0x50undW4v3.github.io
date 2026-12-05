@@ -1,6 +1,6 @@
 Computer Science student at Luxor University (09/2023 - present). Penetration tester, CTF competitor and security instructor with a software and IT background. Holds eWPTxv3. Based in Maadi, Cairo; open to Cairo-based and remote roles, internships and full-time.
 
-[Download CV (PDF)](/Youssef_Mohamed_CV.pdf) | [Medium](https://medium.com/@yousseefmohamed18) | [LinkedIn](https://www.linkedin.com/in/0x50undw4v3) | [GitHub](https://github.com/Youssef-mohamed-sayed) | yousetrix@gmail.com
+[Download CV (PDF)](/Youssef_Mohamed_CV.pdf) | [Medium](https://medium.com/@yousseefmohamed18) | [LinkedIn](https://www.linkedin.com/in/0x50undw4v3) | [GitHub](https://github.com/0x50undW4v3) | yousetrix@gmail.com
 
 ![Youssef speaking at the Yaoguai "AI & jobs" talk](/assets/images-talk.webp)
 
@@ -42,7 +42,7 @@ Computer Science student at Luxor University (09/2023 - present). Penetration te
 
 ## Projects
 
-- **Luxor Innovation Hub**: university innovation platform in .NET 10 with two access gates and per-attachment judge access. [Repository](https://github.com/Youssef-mohamed-sayed/Luxor-Innovation-MVP)
+- **Luxor Innovation Hub**: university innovation platform in .NET 10 with two access gates and per-attachment judge access. [Repository](https://github.com/0x50undW4v3/Luxor-Innovation-MVP)
 - **YaoCorp 'Know Your Handle'** (Flask, Vercel): fictional-company OSINT, social-engineering and lateral-movement training box with a rule-based NPC.
 - **Secure vs. Vulnerable CRUD Application** (PHP, MySQL, HTML/CSS/JS): one hardened app (prepared statements, CSRF protection, secure sessions) and one deliberately vulnerable (SQLi, CSRF, session flaws).
 - **Automated Reconnaissance Tool** (Bash, Nmap, Nikto): modular pipeline for subdomain discovery, port scanning and vulnerability enumeration with structured reporting.

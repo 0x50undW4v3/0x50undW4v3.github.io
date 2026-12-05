@@ -14,5 +14,5 @@ Setup (full details in ../CMS-SETUP.md):
 2. In Vercel > Project > Settings > Environment Variables, add:
    - `GITHUB_CLIENT_ID`
    - `GITHUB_CLIENT_SECRET` (enter it only here, never in chat or the repo)
-   - `SITE_ORIGIN` = `https://youssef-mohamed-sayed.github.io` (the origin of the /admin page that receives the login token via postMessage - the github.io site, NOT this Vercel URL)
+   - `SITE_ORIGIN` = `https://0x50undw4v3.github.io` (the origin of the /admin page that receives the login token via postMessage - the github.io site, NOT this Vercel URL)
 3. Point `public/admin/config.yml` `base_url` at this Vercel project's URL.

@@ -1,7 +1,7 @@
 # Decap CMS. Replace the value marked CHANGE before use (see CMS-SETUP.md).
 backend:
   name: github
-  repo: Youssef-mohamed-sayed/Youssef-mohamed-sayed.github.io
+  repo: 0x50undW4v3/0x50undW4v3.github.io
   branch: main
   base_url: https://youssef-mohamed-sayed-github-io.vercel.app   # CHANGE: the tiny Vercel OAuth bridge (oauth-bridge/ folder), hosts /api/auth and /api/callback
   auth_endpoint: api/auth

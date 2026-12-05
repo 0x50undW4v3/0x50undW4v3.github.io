@@ -29,7 +29,7 @@ export const siteConfig: SiteConfig = {
 	description:
 		"Portfolio of Youssef Mohamed: penetration tester, CTF player and security instructor. Write-ups, competitions, experience and projects.",
 	keywords: ["Cybersecurity","Penetration Testing","CTF Writeups","Reverse Engineering","Malware Analysis","Youssef Mohamed","0x50undW4v3"],
-	siteURL: "https://youssef-mohamed-sayed.github.io/", // 请替换为你的站点URL，以斜杠结尾
+	siteURL: "https://0x50undw4v3.github.io/", // 请替换为你的站点URL，以斜杠结尾
 	siteStartDate: "2026-12-02", // 站点开始运行日期，用于站点统计组件计算运行天数
 
 	timeZone: SITE_TIMEZONE,
@@ -261,7 +261,7 @@ export const navBarConfig: NavBarConfig = {
 			children: [
 			{ name: "Medium", icon: "fa7-brands:medium", external: true, url: "https://medium.com/@yousseefmohamed18" },
 			{ name: "LinkedIn", icon: "fa7-brands:linkedin", external: true, url: "https://www.linkedin.com/in/0x50undw4v3" },
-			{ name: "GitHub", icon: "fa7-brands:github", external: true, url: "https://github.com/Youssef-mohamed-sayed" },
+			{ name: "GitHub", icon: "fa7-brands:github", external: true, url: "https://github.com/0x50undW4v3" },
 			{ name: "Hack The Box", icon: "simple-icons:hackthebox", external: true, url: "https://app.hackthebox.com/users/3413865" },
 			{ name: "CTFtime", icon: "fa7-solid:flag", external: true, url: "https://ctftime.org/user/240327" },
 			{ name: "Email", icon: "fa7-solid:envelope", external: true, url: "mailto:yousetrix@gmail.com" },
@@ -293,7 +293,7 @@ export const profileConfig: ProfileConfig = {
 	links: [
 		{ name: "Medium", icon: "fa7-brands:medium", url: "https://medium.com/@yousseefmohamed18" },
 		{ name: "LinkedIn", icon: "fa7-brands:linkedin", url: "https://www.linkedin.com/in/0x50undw4v3" },
-		{ name: "GitHub", icon: "fa7-brands:github", url: "https://github.com/Youssef-mohamed-sayed" },
+		{ name: "GitHub", icon: "fa7-brands:github", url: "https://github.com/0x50undW4v3" },
 		{ name: "Hack The Box", icon: "simple-icons:hackthebox", url: "https://app.hackthebox.com/users/3413865" },
 		{ name: "CTFtime", icon: "fa7-solid:flag", url: "https://ctftime.org/user/240327" },
 		{ name: "Email", icon: "fa7-solid:envelope", url: "mailto:yousetrix@gmail.com" },
