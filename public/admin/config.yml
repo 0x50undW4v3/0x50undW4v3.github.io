@@ -3,7 +3,7 @@ backend:
   name: github
   repo: 0x50undW4v3/0x50undW4v3.github.io
   branch: main
-  base_url: https://youssef-mohamed-sayed-github-io.vercel.app   # CHANGE: the tiny Vercel OAuth bridge (oauth-bridge/ folder), hosts /api/auth and /api/callback
+  base_url: https://0x50undw4v3-github-io.vercel.app   # CHANGE: the tiny Vercel OAuth bridge (oauth-bridge/ folder), hosts /api/auth and /api/callback
   auth_endpoint: api/auth
 
 media_folder: "public/assets/uploads"
