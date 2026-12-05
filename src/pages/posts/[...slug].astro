@@ -15,7 +15,7 @@ const c = cases.find((x) => x.id === post.id)!;
 const tags = (post.data.tags ?? []) as string[];
 const solved = post.data.solved !== false;
 ---
-<TermLayout title={post.data.title} description={post.data.description} team={c.team} active="writeups" path={`~/cases/${c.no}`} cmd={`cat ${post.id}.md`} mascot={false}>
+<TermLayout title={post.data.title} description={post.data.description} team={c.team} active="writeups" path={`~/cases/${c.no}`} cmd={`cat ${post.id}.md`} post>
 	<article class="paper reveal" data-pagefind-body>
 		{solved && <div class="st">{site.post.stamp}</div>}
 		<span class="tab">{site.post.caseLabel} #{c.no}</span> <span class="pmeta">[{c.kind}] &nbsp; {c.level && <>level: {c.level.toLowerCase()} &nbsp;</>} filed: {c.date}</span>

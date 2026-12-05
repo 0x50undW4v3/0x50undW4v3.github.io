@@ -115,69 +115,134 @@
 	var btn = document.getElementById('mc-toggle');
 	if (!mc) return;
 	var imgBody = mc.querySelector('.body'), imgHead = mc.querySelector('.head');
-	var SW = 94;
-	var pref = ls && ls.getItem('mascot');
-	function setOn(on) {
-		mc.classList.toggle('off', !on);
-		if (btn) btn.textContent = on ? btn.dataset.on : btn.dataset.off;
-		try { ls.setItem('mascot', on ? 'on' : 'off'); } catch (e) {}
-	}
-	if (btn) btn.addEventListener('click', function () { setOn(mc.classList.contains('off')); });
-	if (pref === 'off') setOn(false);
-	else if (btn) btn.textContent = btn.dataset.on;
+	var SW = 94;        // sprite width in CSS px, before scaling
+	var SPEED = 46;     // patrol speed in px per second, constant
+	var LEG = 0.19;     // seconds per leg frame
+	var S = 0.8;        // scale, taken from the stylesheet (--mcs)
+	var isPost = !!document.querySelector('.paper');
+	var paused = false;
+	var ls = null;
+	try { ls = window.localStorage; } catch (e) {}
 
 	function vw() { return Math.max(320, window.innerWidth); }
-	function sc() { return vw() < 640 ? 0.5 : 0.8; }
+	function readScale() {
+		var v = parseFloat(getComputedStyle(mc).getPropertyValue('--mcs'));
+		S = isFinite(v) && v > 0 ? v : 0.8;
+	}
+	var paperRight = 0;
+	function readPaper() {
+		var el = document.querySelector('.paper');
+		paperRight = el ? el.getBoundingClientRect().right : 0;
+	}
 	function zone() {
-		var w = vw(), s = sc(), sw = SW * s;
-		if (w < 640) {
-			// small screens: a short walk along the footer strip, clear of the toggle
-			if (team === 'red') return [w * 0.5, w - sw - 96];
-			if (team === 'blue') return [18, 70];
-			return [w * 0.3, w * 0.55];
+		var w = vw(), sw = SW * S;
+		if (isPost) {
+			// long-form pages keep the robot beside the article, never over the text
+			if (paperRight) {
+				var mlo = paperRight + 14, mhi = w - sw - 40, span = mhi - mlo;
+				if (span >= 30) {
+					if (team === 'blue') return [mlo, mlo + Math.min(46, span)];
+					if (team === 'red') return [mhi - Math.min(46, span), mhi];
+					return [mlo + span * 0.4, mlo + span * 0.8];
+				}
+			}
+			if (w < 640) {
+				if (team === 'red') return [w * 0.5, w - sw - 100];
+				if (team === 'blue') return [18, 70];
+				return [w * 0.3, w * 0.55];
+			}
+			if (team === 'red') return [w - sw - 330, w - sw - 150];
+			if (team === 'blue') return [40, 190];
+			return [w * 0.54, Math.max(w * 0.54 + 40, w * 0.78 - sw)];
 		}
-		if (team === 'red') return [w - sw - 330, w - sw - 150];
-		if (team === 'blue') return [40, 190];
-		return [w * 0.54, Math.max(w * 0.54 + 40, w * 0.78 - sw)];
+		// every other page: full-width patrol, left edge to right edge
+		return [6, Math.max(8, w - sw - 6)];
 	}
-	function pick() { var z = zone(); return z[0] + Math.random() * (z[1] - z[0]); }
-	var frame = 0, x, target, walking = false, blinkT = null;
-	function setImgs(blink) {
-		imgHead.src = '/mascot/' + team + (blink ? '-blink' : '-head') + '.png';
+
+	readScale();
+	readPaper();
+	var lo = 0, hi = 10, x = 0, dir = 1, frame = 0, legT = 0, last = 0;
+	function bounds() {
+		var z = zone();
+		lo = z[0];
+		hi = Math.max(z[0] + 2, z[1]);
+		if (x < lo) x = lo;
+		if (x > hi) x = hi;
 	}
-	function setBody() { imgBody.src = '/mascot/' + team + '-body' + frame + '.png'; }
-	function place() { mc.style.transform = 'translateX(' + Math.round(x) + 'px) scale(' + sc() + ')'; }
+	function setImgs(blink) { imgHead.src = '/mascot/' + team + (blink ? '-blink' : '-head') + '.png'; }
+	function setBody(f) { imgBody.src = '/mascot/' + team + '-body' + (f ? 1 : 0) + '.png'; }
+	function place() {
+		mc.style.transform = 'translateX(' + Math.round(x) + 'px) scale(' + S + ')';
+		if (dir < 0) mc.classList.add('left'); else mc.classList.remove('left');
+	}
+
+	x = (zone()[0] + zone()[1]) / 2;
+	bounds();
+	// the sprite arrives in the previous team's colors and changes when the new page starts
 	var prev = null;
-	try { prev = JSON.parse(sget('mc') || 'null'); } catch (e) {}
-	var z0 = zone();
-	x = prev && typeof prev.x === 'number' && !reduce ? Math.min(prev.x, vw() - 60) : (z0[0] + z0[1]) / 2;
-	target = reduce ? x : pick();
-	if (reduce) { x = (z0[0] + z0[1]) / 2; target = x; }
-	// the sprite starts in the previous team's colors and changes color when the new team page begins
+	try { prev = JSON.parse(sessionStorage.getItem('mc') || 'null'); } catch (e) {}
 	if (prev && prev.team && prev.team !== team && !reduce) {
-		var t0 = team; team = prev.team; setImgs(false); setBody(); team = t0;
-		setTimeout(function () { setImgs(false); setBody(); }, 250);
-		target = pick();
+		var t0 = team;
+		team = prev.team; setImgs(false); setBody(0);
+		setTimeout(function () { team = t0; setImgs(false); setBody(0); }, 260);
 	}
 	place();
 
-	var last = 0, legT = 0, speed = 70, wanderT = 0;
+	function setOn(on) {
+		paused = !on;
+		mc.classList.toggle('paused', paused);
+		if (btn) btn.textContent = on ? btn.dataset.on : btn.dataset.off;
+		try { ls && ls.setItem('mascot', on ? 'on' : 'off'); } catch (e) {}
+		if (!paused) last = 0;
+	}
+	if (btn) {
+		btn.addEventListener('click', function () { setOn(paused); });
+		var pref = null;
+		try { pref = ls && ls.getItem('mascot'); } catch (e) {}
+		setOn(pref !== 'off');
+	}
+
 	function loop(ts) {
 		requestAnimationFrame(loop);
-		if (document.hidden || mc.classList.contains('off') || reduce) { last = ts; return; }
-		var dt = Math.min(0.1, (ts - (last || ts)) / 1000); last = ts;
-		var dx = target - x;
-		if (Math.abs(dx) > 1.5) {
-			var step = Math.min(Math.abs(dx), speed * dt) * Math.sign(dx);
-			x += step; place();
-			if (!walking) { walking = true; mc.classList.add('walk'); }
-			legT += dt; if (legT > 0.18) { legT = 0; frame = frame ? 0 : 1; setBody(); }
-		} else {
-			if (walking) { walking = false; mc.classList.remove('walk'); frame = 0; setBody(); sset('mc', JSON.stringify({ x: x, team: team })); wanderT = performance.now() + 3500 + Math.random() * 5000; }
-			else if (performance.now() > wanderT) { target = pick(); speed = 55 + Math.random() * 30; }
-		}
+		if (document.hidden || paused) { last = ts; return; }
+		if (!last) last = ts;
+		var dt = (ts - last) / 1000;
+		last = ts;
+		if (!(dt > 0)) return;
+		if (dt > 0.06) dt = 0.06;              // dropped frames never become a jump
+		x += dir * SPEED * dt;
+		if (x >= hi) { x = hi; dir = -1; }
+		else if (x <= lo) { x = lo; dir = 1; }
+		legT += dt;
+		if (legT >= LEG) { legT -= LEG; frame = frame ? 0 : 1; setBody(frame); }
+		place();
 	}
-	// the mascot steps aside while the page is being scrolled, so it never blocks reading
+	if (!reduce) requestAnimationFrame(loop);
+
+	if (!reduce) {
+		(function blink() {
+			setTimeout(function () {
+				if (!document.hidden && !paused) {
+					setImgs(true);
+					setTimeout(function () { setImgs(false); }, 130);
+				}
+				blink();
+			}, 2600 + Math.random() * 1800);
+		})();
+		var ticking = false;
+		window.addEventListener('pointermove', function (e) {
+			if (ticking) return; ticking = true;
+			requestAnimationFrame(function () {
+				ticking = false;
+				var cx = x + (SW * S) / 2, d = e.clientX - cx;
+				mc.style.setProperty('--look', Math.abs(d) < 60 ? 0 : d > 0 ? 1 : -1);
+			});
+		}, { passive: true });
+		mc.addEventListener('click', function () { mc.classList.add('hop'); setTimeout(function () { mc.classList.remove('hop'); }, 520); });
+		window.addEventListener('beforeunload', function () { try { sessionStorage.setItem('mc', JSON.stringify({ x: x, team: team })); } catch (e) {} });
+	}
+
+	// step aside while the page is being scrolled so it never blocks reading
 	var hideT = null;
 	mc.style.transition = 'opacity .25s ease';
 	window.addEventListener('scroll', function () {
@@ -185,26 +250,7 @@
 		clearTimeout(hideT);
 		hideT = setTimeout(function () { mc.style.opacity = '1'; }, 650);
 	}, { passive: true });
-	if (!reduce) {
-		requestAnimationFrame(loop);
-		(function blink() {
-			blinkT = setTimeout(function () {
-				if (!document.hidden) { setImgs(true); setTimeout(function () { setImgs(false); }, 130); }
-				blink();
-			}, 2200 + Math.random() * 2600);
-		})();
-		var ticking = false;
-		window.addEventListener('pointermove', function (e) {
-			if (ticking) return; ticking = true;
-			requestAnimationFrame(function () {
-				ticking = false;
-				var cx = x + SW / 2, d = e.clientX - cx;
-				mc.style.setProperty('--look', Math.abs(d) < 60 ? 0 : d > 0 ? 1 : -1);
-			});
-		}, { passive: true });
-		mc.addEventListener('pointerenter', function () { mc.classList.add('hop'); setTimeout(function () { mc.classList.remove('hop'); }, 520); });
-		mc.addEventListener('click', function () { mc.classList.add('hop'); setTimeout(function () { mc.classList.remove('hop'); }, 520); });
-		window.addEventListener('beforeunload', function () { sset('mc', JSON.stringify({ x: x, team: team })); });
-	}
-	window.addEventListener('resize', function () { var z = zone(); x = Math.min(Math.max(x, z[0]), z[1]); target = x; mc.style.opacity = ''; place(); });
+
+	window.addEventListener('resize', function () { readScale(); readPaper(); bounds(); place(); });
+
 })();

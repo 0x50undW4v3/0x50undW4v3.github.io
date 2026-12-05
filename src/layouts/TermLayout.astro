@@ -11,9 +11,10 @@ interface Props {
 	cmd?: string; // command shown after the prompt
 	description?: string;
 	noPrompt?: boolean;
-	mascot?: boolean; // walking Soundwave; off on long-form reading pages
+	mascot?: boolean; // walking Soundwave (kept for compatibility)
+	post?: boolean; // long-form page: mascot sits in the margin
 }
-const { title, team = "purple", active = "", path = "~", cmd = "", description, noPrompt = false, mascot = true } = Astro.props;
+const { title, team = "purple", active = "", path = "~", cmd = "", description, noPrompt = false, mascot = true, post = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.siteTitle}` : site.siteTitle;
 const count = (await getCollection("posts", (p) => !p.data.draft)).length;
 const footer = site.footer.text.replace("{count}", String(count));
@@ -42,7 +43,7 @@ const nav = [
 		<link rel="preload" href="/fonts/dela-400.woff2" as="font" type="font/woff2" crossorigin />
 		<meta name="theme-color" content="#221a4a" />
 	</head>
-	<body data-team={team} data-tx-red={site.transition.redCommand} data-tx-blue={site.transition.blueCommand} data-tx-home={site.transition.homeCommand} data-tx-stamp={site.transition.stamp} data-tx-red-lines={site.transition.redLines} data-tx-blue-lines={site.transition.blueLines}>
+	<body data-team={team} class={post ? "post-page" : undefined} data-tx-red={site.transition.redCommand} data-tx-blue={site.transition.blueCommand} data-tx-home={site.transition.homeCommand} data-tx-stamp={site.transition.stamp} data-tx-red-lines={site.transition.redLines} data-tx-blue-lines={site.transition.blueLines}>
 		<div class="bg"></div>
 		<div class="scan"></div>
 		<header class="tb">
